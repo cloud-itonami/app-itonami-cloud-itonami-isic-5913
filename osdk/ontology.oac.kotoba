@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isic-5913
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.filmdistributionops.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isic-5913")
+  (:iri-base "https://itonami.cloud/ns/film-distribution-ops#")
+
+  (class :film-distribution-ops/DistributionRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:film-distribution-ops/DomainGovernedArtifact])
+    (:primary-key :film-distribution-ops/entityId)
+    (:required [:film-distribution-ops/entityId :film-distribution-ops/titleReference :film-distribution-ops/distributionFormat :film-distribution-ops/territoryCode :film-distribution-ops/logTimestamp :film-distribution-ops/isVerified])
+    (:invariant "Only log-distribution-record, schedule-release-operation, flag-rights-concern, and coordinate-delivery are permitted; any operation outside")
+    (:meaning "Closed set of permitted proposal operations for the distribution actor"))
+
+  (class :film-distribution-ops/ReleaseOperation
+    (:extends [:kotoba/Resource])
+    (:implements [:film-distribution-ops/DomainGovernedArtifact])
+    (:primary-key :film-distribution-ops/entityId)
+    (:required [:film-distribution-ops/entityId :film-distribution-ops/titleReference :film-distribution-ops/scheduledReleaseDate :film-distribution-ops/releaseWindow :film-distribution-ops/approvalStatus :film-distribution-ops/governorDecision])
+    (:invariant "Every proposal must reference a title that exists AND is registered/verified in the TitleRegistry; this check is permanent and un-overridabl")
+    (:meaning "Hard Governor check ensuring target title exists and is registered"))
+
+  (class :film-distribution-ops/RightsConcern
+    (:extends [:kotoba/Resource])
+    (:implements [:film-distribution-ops/DomainGovernedArtifact])
+    (:primary-key :film-distribution-ops/entityId)
+    (:required [:film-distribution-ops/entityId :film-distribution-ops/titleReference :film-distribution-ops/concernType :film-distribution-ops/severityLevel :film-distribution-ops/flaggedAt :film-distribution-ops/isResolved])
+    (:invariant "Any proposal whose effect is not :propose is rejected by the Governor; this constraint is permanent and un-overridable.")
+    (:meaning "Enforces that all proposals carry the propose effect"))
+
+  (class :film-distribution-ops/DeliveryCoordination
+    (:extends [:kotoba/Resource])
+    (:implements [:film-distribution-ops/DomainGovernedArtifact])
+    (:primary-key :film-distribution-ops/entityId)
+    (:required [:film-distribution-ops/entityId :film-distribution-ops/titleReference :film-distribution-ops/deliveryChannel :film-distribution-ops/deliveryDate :film-distribution-ops/partnerIdentifier :film-distribution-ops/isDelivered])
+    (:invariant "Any proposal attempting to finalize a rights-licensing grant or a distribution-window/territory-clearance decision is permanently blocked re")
+    (:meaning "Prevents the actor from finalizing rights-licensing grants or distribution-window/territory-clearance decisions"))
+
+  (class :film-distribution-ops/GovernanceOversight
+    (:extends [:kotoba/Resource])
+    (:implements [:film-distribution-ops/DomainGovernedArtifact])
+    (:primary-key :film-distribution-ops/entityId)
+    (:required [:film-distribution-ops/entityId :film-distribution-ops/proposalReference :film-distribution-ops/oversightPhase :film-distribution-ops/advisorInput :film-distribution-ops/governorVerdict :film-distribution-ops/reviewTimestamp])
+    (:invariant "Each phase gates a specific subset of the proposal allowlist; Phase 0 permits only read operations, Phase 1 adds distribution-record logging")
+    (:meaning "Manages the phased activation of actor capabilities from Phase 0 (read-only) through Phase 3"))
+
+  (class :film-distribution-ops/TitleRegistry
+    (:extends [:kotoba/Resource])
+    (:implements [:film-distribution-ops/DomainGovernedArtifact])
+    (:primary-key :film-distribution-ops/entityId)
+    (:required [:film-distribution-ops/entityId :film-distribution-ops/titleName :film-distribution-ops/productionYear :film-distribution-ops/isRegistered :film-distribution-ops/registrationDate :film-distribution-ops/rightsHolderIdentifier])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A verified registry entry for a motion picture, video, or television programme title, serving as the authoritative source for Governor title-verification checks."))
+
+  (relation :film-distribution-ops/titleHasDistributionRecord
+    (:from :film-distribution-ops/TitleRegistry)
+    (:to :film-distribution-ops/DistributionRecord)
+    (:foreign-key :film-distribution-ops/entityId))
+
+  (relation :film-distribution-ops/titleHasReleaseOperation
+    (:from :film-distribution-ops/TitleRegistry)
+    (:to :film-distribution-ops/ReleaseOperation)
+    (:foreign-key :film-distribution-ops/entityId))
+
+  (relation :film-distribution-ops/titleHasRightsConcern
+    (:from :film-distribution-ops/TitleRegistry)
+    (:to :film-distribution-ops/RightsConcern)
+    (:foreign-key :film-distribution-ops/entityId))
+
+  (relation :film-distribution-ops/releaseOperationHasGovernanceOversight
+    (:from :film-distribution-ops/ReleaseOperation)
+    (:to :film-distribution-ops/GovernanceOversight)
+    (:foreign-key :film-distribution-ops/entityId))
+
+  (relation :film-distribution-ops/titleHasDeliveryCoordination
+    (:from :film-distribution-ops/TitleRegistry)
+    (:to :film-distribution-ops/DeliveryCoordination)
+    (:foreign-key :film-distribution-ops/entityId))
+
+  (action :film-distribution-ops/log-distribution-record
+    (:target :film-distribution-ops/DistributionRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new distribution record for a verified title, proposing the activity for Governor review. Only permitted in Phase 1+ with approval gating."))
+
+  (action :film-distribution-ops/schedule-release-operation
+    (:target :film-distribution-ops/ReleaseOperation)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Proposes a new release operation for a title, specifying the scheduled date and distribution window. Subject to Governor title-verification and propose-effect checks."))
+
+  (action :film-distribution-ops/flag-rights-concern
+    (:target :film-distribution-ops/RightsConcern)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Flags a rights-related concern against a title, recording the concern type and severity for Governor and advisor review."))
+
+  (action :film-distribution-ops/coordinate-delivery
+    (:target :film-distribution-ops/DeliveryCoordination)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Proposes a delivery coordination for a title to a specified distribution partner and channel, subject to Governor oversight."))
+
+  (action :film-distribution-ops/register-title-verification
+    (:target :film-distribution-ops/TitleRegistry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Registers or verifies a title in the authoritative store, enabling the Governor's HARD title-verification check for downstream operations."))
+
+  (action :film-distribution-ops/record-governor-decision
+    (:target :film-distribution-ops/GovernanceOversight)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Records the Governor's final decision (commit, hold, or escalate) on a proposal that has passed through the advise and govern phases."))
+
+)

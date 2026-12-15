@@ -1,0 +1,90 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-591-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsic5913",
+  "ontologySha256": "97d4c46b6359f166cc4eead96f0deda83afdcf4a609810d983431aa42bdf7db0",
+  "ontologyMetadataSha256": "2de766fd9b16862bfb291e70e98c71de02975cef849cc845ef395e6f0dd93448",
+  "sdkTreeSha256": "fd8f0e9cb69c208b412a0413db46978e83bfc0749bfc5238517bdad8a1317c62",
+  "fileCount": 20,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "da64095111a877f3f6f6515e34e354d3b3f2d45f6f9d4e902931cc36da401ed9"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "072188c149f48707c8991b15e8e8480a3ad09c6c5c7806a882e8b0e112aa5fe8"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "ee60dee5db45d4c67cd5f26b6a4d0162143b0e0c4ce261c80ed0280d9fdf1803"
+    },
+    {
+      "path": "sdk/ontology/actions/coordinateDelivery.ts",
+      "sha256": "3a342fbebbccf8b0020ca127f38e784119fa06a94deec905eefe201258fa0b0a"
+    },
+    {
+      "path": "sdk/ontology/actions/flagRightsConcern.ts",
+      "sha256": "87fad58522c258d843cd85712485d513441eed721298043b67cad3e9ed230fbb"
+    },
+    {
+      "path": "sdk/ontology/actions/logDistributionRecord.ts",
+      "sha256": "0fd9369fb0d6a54a7e5287d68e8e8ba4d0cafb0a8f7f462285610f888553496d"
+    },
+    {
+      "path": "sdk/ontology/actions/recordGovernorDecision.ts",
+      "sha256": "8b33b210a301da4b010e94b7c0a43814614100a79ae31fb8fa796201f7959b4d"
+    },
+    {
+      "path": "sdk/ontology/actions/registerTitleVerification.ts",
+      "sha256": "678184fa61251ea5a74ed3be05fae72216b39d80ac9aa2a1078a3e9a99bc78c0"
+    },
+    {
+      "path": "sdk/ontology/actions/scheduleReleaseOperation.ts",
+      "sha256": "c71efc6aeaf86ec32bea4c96a142281c8771fbf89188244ade8d845f22682e21"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "672838c8ec27e8fd274cac6b9a3cbc0f0d93a3315cafdf378638aef6eeebe779"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "ce8e9b5db41edb22478c6aeabde74ff5e0281fbecf960e0bf577aef4e2bd4b4a"
+    },
+    {
+      "path": "sdk/ontology/objects/DeliveryCoordination.ts",
+      "sha256": "a56c978955dab0baf5e5a530b260577ebec96c3514377e4e3889ac26a8e2ed63"
+    },
+    {
+      "path": "sdk/ontology/objects/DistributionRecord.ts",
+      "sha256": "e09f11888d688d9b7f827cb9c9665987769df2e03a8d907f1e38f8ddbdc03598"
+    },
+    {
+      "path": "sdk/ontology/objects/GovernanceOversight.ts",
+      "sha256": "c942ae1452470b7c21fef784f3bbc238f6b267407ae7e5ed3bf6dd351aa41585"
+    },
+    {
+      "path": "sdk/ontology/objects/ReleaseOperation.ts",
+      "sha256": "144af97fdd3363024304359bdfdf2daf9b54b84e07a60a95e81443f9b67dab9c"
+    },
+    {
+      "path": "sdk/ontology/objects/RightsConcern.ts",
+      "sha256": "e5aca90a48a62000b815ca27c5aa1842a0c47b90cd33bd82c346419a74c07311"
+    },
+    {
+      "path": "sdk/ontology/objects/TitleRegistry.ts",
+      "sha256": "6120b774410c3cfa25a058236e2e35aedfa40fc32293a70f6f207648e319d83d"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
