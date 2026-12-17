@@ -1,10 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { DistributionRecord } from './DistributionRecord.js';
-import type { ReleaseOperation } from './ReleaseOperation.js';
-import type { RightsConcern } from './RightsConcern.js';
-import type { DeliveryCoordination } from './DeliveryCoordination.js';
+import type { Isic5913ConceptNode } from './Isic5913ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,29 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace TitleRegistry {
+export namespace Isic5913CrosswalkEdge {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isRegistered'
-    | 'productionYear'
-    | 'registrationDate'
-    | 'rightsHolderIdentifier'
-    | 'titleName'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly deliveryCoordinations: DeliveryCoordination.ObjectSet;
-    readonly distributionRecords: DistributionRecord.ObjectSet;
-    readonly releaseOperations: ReleaseOperation.ObjectSet;
-    readonly rightsConcerns: RightsConcern.ObjectSet;
+    readonly sourceConcept: $SingleLinkAccessor<Isic5913ConceptNode>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -50,15 +58,15 @@ export namespace TitleRegistry {
     /**
      *   property status: active
      *
-     *   display name: 'EgressPermitted'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly egressPermitted: $PropType['boolean'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
+     *   display name: 'EgressPermitted'
      */
-    readonly entityId: $PropType['string'];
+    readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -74,33 +82,33 @@ export namespace TitleRegistry {
     /**
      *   property status: active
      *
-     *   display name: 'IsRegistered'
+     *   display name: 'MappingRelation'
      */
-    readonly isRegistered: $PropType['boolean'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ProductionYear'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly productionYear: $PropType['integer'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RegistrationDate'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly registrationDate: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RightsHolderIdentifier'
+     *   display name: 'TargetConceptCode'
      */
-    readonly rightsHolderIdentifier: $PropType['string'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TitleName'
+     *   display name: 'TargetSchemeCode'
      */
-    readonly titleName: $PropType['string'] | undefined;
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -116,35 +124,35 @@ export namespace TitleRegistry {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<TitleRegistry, TitleRegistry.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic5913CrosswalkEdge, Isic5913CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof TitleRegistry.Props = keyof TitleRegistry.Props,
-  > = $Osdk.Instance<TitleRegistry, OPTIONS, K>;
+    K extends keyof Isic5913CrosswalkEdge.Props = keyof Isic5913CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isic5913CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof TitleRegistry.Props = keyof TitleRegistry.Props,
+    K extends keyof Isic5913CrosswalkEdge.Props = keyof Isic5913CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface TitleRegistry extends $ObjectTypeDefinition {
+export interface Isic5913CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'TitleRegistry';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isic5913CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: TitleRegistry.ObjectSet;
-    props: TitleRegistry.Props;
-    linksType: TitleRegistry.Links;
-    strictProps: TitleRegistry.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'TitleRegistry';
-    description: 'A verified registry entry for a motion picture, video, or television programme title, serving as the authoritative source for Governor title-verification checks.';
-    displayName: 'Title Registry';
+    objectSet: Isic5913CrosswalkEdge.ObjectSet;
+    props: Isic5913CrosswalkEdge.Props;
+    linksType: Isic5913CrosswalkEdge.Links;
+    strictProps: Isic5913CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isic5913CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISIC-5913 concepts to external registries.';
+    displayName: 'ISIC-5913 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -152,21 +160,30 @@ export interface TitleRegistry extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      deliveryCoordinations: $ObjectMetadata.Link<DeliveryCoordination, true>;
-      distributionRecords: $ObjectMetadata.Link<DistributionRecord, true>;
-      releaseOperations: $ObjectMetadata.Link<ReleaseOperation, true>;
-      rightsConcerns: $ObjectMetadata.Link<RightsConcern, true>;
+      sourceConcept: $ObjectMetadata.Link<Isic5913ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -176,15 +193,15 @@ export interface TitleRegistry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EgressPermitted'
+       *   display name: 'CrosswalkEdgeId'
        */
-      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
+       *   display name: 'EgressPermitted'
        */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -200,33 +217,33 @@ export interface TitleRegistry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsRegistered'
+       *   display name: 'MappingRelation'
        */
-      isRegistered: $PropertyDef<'boolean', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProductionYear'
+       *   display name: 'OntologyVerificationState'
        */
-      productionYear: $PropertyDef<'integer', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RegistrationDate'
+       *   display name: 'RepositoryAnchorId'
        */
-      registrationDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RightsHolderIdentifier'
+       *   display name: 'TargetConceptCode'
        */
-      rightsHolderIdentifier: $PropertyDef<'string', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TitleName'
+       *   display name: 'TargetSchemeCode'
        */
-      titleName: $PropertyDef<'string', 'nullable', 'single'>;
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -240,21 +257,21 @@ export interface TitleRegistry extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.TitleRegistry';
+    rid: 'ri.Isic5913CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const TitleRegistry = {
+export const Isic5913CrosswalkEdge = {
   type: 'object',
-  apiName: 'TitleRegistry',
+  apiName: 'Isic5913CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.TitleRegistry',
+    rid: 'ri.Isic5913CrosswalkEdge',
   },
-} satisfies TitleRegistry & { internalDoNotUseMetadata: { rid: string } } as TitleRegistry;
+} satisfies Isic5913CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isic5913CrosswalkEdge;
