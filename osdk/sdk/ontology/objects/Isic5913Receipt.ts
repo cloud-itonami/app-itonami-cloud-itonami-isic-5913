@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { TitleRegistry } from './TitleRegistry.js';
-import type { GovernanceOversight } from './GovernanceOversight.js';
+import type { Isic5913SchemeEntry } from './Isic5913SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,33 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace ReleaseOperation {
+export namespace Isic5913Receipt {
   export type PropertyKeys =
-    | 'approvalStatus'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'governorDecision'
-    | 'releaseWindow'
-    | 'scheduledReleaseDate'
-    | 'titleReference'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly governanceOversights: GovernanceOversight.ObjectSet;
-    readonly titleRegistry: $SingleLinkAccessor<TitleRegistry>;
+    readonly schemeEntry: $SingleLinkAccessor<Isic5913SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ApprovalStatus'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly approvalStatus: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -58,12 +58,6 @@ export namespace ReleaseOperation {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -76,27 +70,39 @@ export namespace ReleaseOperation {
     /**
      *   property status: active
      *
-     *   display name: 'GovernorDecision'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly governorDecision: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ReleaseWindow'
+     *   display name: 'ReceiptId'
      */
-    readonly releaseWindow: $PropType['string'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'ScheduledReleaseDate'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly scheduledReleaseDate: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TitleReference'
+     *   display name: 'RootCid'
      */
-    readonly titleReference: $PropType['string'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -109,38 +115,44 @@ export namespace ReleaseOperation {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<ReleaseOperation, ReleaseOperation.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic5913Receipt, Isic5913Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ReleaseOperation.Props = keyof ReleaseOperation.Props,
-  > = $Osdk.Instance<ReleaseOperation, OPTIONS, K>;
+    K extends keyof Isic5913Receipt.Props = keyof Isic5913Receipt.Props,
+  > = $Osdk.Instance<Isic5913Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ReleaseOperation.Props = keyof ReleaseOperation.Props,
+    K extends keyof Isic5913Receipt.Props = keyof Isic5913Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface ReleaseOperation extends $ObjectTypeDefinition {
+export interface Isic5913Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'ReleaseOperation';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isic5913Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: ReleaseOperation.ObjectSet;
-    props: ReleaseOperation.Props;
-    linksType: ReleaseOperation.Links;
-    strictProps: ReleaseOperation.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'ReleaseOperation';
-    description: 'A proposed or scheduled release operation for a title, tracking the lifecycle from proposal through approval to execution.';
-    displayName: 'Release Operation';
+    objectSet: Isic5913Receipt.ObjectSet;
+    props: Isic5913Receipt.Props;
+    linksType: Isic5913Receipt.Links;
+    strictProps: Isic5913Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isic5913Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISIC-5913.';
+    displayName: 'ISIC-5913 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -148,25 +160,24 @@ export interface ReleaseOperation extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      governanceOversights: $ObjectMetadata.Link<GovernanceOversight, true>;
-      titleRegistry: $ObjectMetadata.Link<TitleRegistry, false>;
+      schemeEntry: $ObjectMetadata.Link<Isic5913SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ApprovalStatus'
+       *   display name: 'CanonicalTargetId'
        */
-      approvalStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -182,12 +193,6 @@ export interface ReleaseOperation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -200,27 +205,39 @@ export interface ReleaseOperation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'GovernorDecision'
+       *   display name: 'OntologyVerificationState'
        */
-      governorDecision: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ReleaseWindow'
+       *   display name: 'ReceiptId'
        */
-      releaseWindow: $PropertyDef<'string', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ScheduledReleaseDate'
+       *   display name: 'RepositoryAnchorId'
        */
-      scheduledReleaseDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TitleReference'
+       *   display name: 'RootCid'
        */
-      titleReference: $PropertyDef<'string', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -233,22 +250,28 @@ export interface ReleaseOperation extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.ReleaseOperation';
+    rid: 'ri.Isic5913Receipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const ReleaseOperation = {
+export const Isic5913Receipt = {
   type: 'object',
-  apiName: 'ReleaseOperation',
+  apiName: 'Isic5913Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.ReleaseOperation',
+    rid: 'ri.Isic5913Receipt',
   },
-} satisfies ReleaseOperation & { internalDoNotUseMetadata: { rid: string } } as ReleaseOperation;
+} satisfies Isic5913Receipt & { internalDoNotUseMetadata: { rid: string } } as Isic5913Receipt;
